@@ -9,7 +9,7 @@
 ; Some defines
 !define PRODUCT_NAME "MediaInfo FFmpeg Plugin"
 !define PRODUCT_PUBLISHER "MediaArea.net"
-!define PRODUCT_VERSION "8.0"
+!define PRODUCT_VERSION "9.1"
 !define PRODUCT_VERSION4 "${PRODUCT_VERSION}.0.0"
 !define PRODUCT_WEB_SITE "http://MediaArea.net/MediaInfo"
 !define PRODUCT_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}"
@@ -32,7 +32,9 @@ SetCompressor /FINAL /SOLID lzma
 
 ; Uninstaller signing
 !ifdef EXPORT_UNINST
+!ifndef PORTABLE
 !uninstfinalize 'copy /Y "%1" "MediaInfo_FFmpegPlugin_${PRODUCT_VERSION}_Windows-uninst.exe"'
+!endif
 !endif
 
 ; Installer pages
@@ -80,6 +82,13 @@ Section "SectionPrincipale" SEC01
   SetOverwrite on
   SetOutPath "$INSTDIR"
   File "ffmpeg.exe"
+  File "avcodec-*.dll"
+  File "avdevice-*.dll"
+  File "avfilter-*.dll"
+  File "avformat-*.dll"
+  File "avutil-*.dll"
+  File "swresample-*.dll"
+  File "swscale-*.dll"
   SetOverwrite try
   SetOutPath "$INSTDIR\Plugin\FFmpeg"
   File "version.txt"
@@ -87,7 +96,6 @@ SectionEnd
 
 Section -Post
   !ifndef PORTABLE
-  Section -Post
   !if /FileExists "MediaInfo_FFmpegPlugin_${PRODUCT_VERSION}_Windows-uninst.exe"
     File "/oname=$INSTDIR\ffmpeg_plugin_uninst.exe" "MediaInfo_FFmpegPlugin_${PRODUCT_VERSION}_Windows-uninst.exe"
   !else
@@ -112,6 +120,13 @@ Section Uninstall
   ${EndIf}
 
   Delete "$INSTDIR\ffmpeg.exe"
+  Delete "$INSTDIR\avcodec-*.dll"
+  Delete "$INSTDIR\avdevice-*.dll"
+  Delete "$INSTDIR\avfilter-*.dll"
+  Delete "$INSTDIR\avformat-*.dll"
+  Delete "$INSTDIR\avutil-*.dll"
+  Delete "$INSTDIR\swresample-*.dll"
+  Delete "$INSTDIR\swscale-*.dll"
   Delete "$INSTDIR\Plugin\FFmpeg\version.txt"
   Delete "$INSTDIR\ffmpeg_plugin_uninst.exe"
 
