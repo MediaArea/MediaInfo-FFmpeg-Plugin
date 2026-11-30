@@ -82,6 +82,13 @@ Section "SectionPrincipale" SEC01
   SetOverwrite on
   SetOutPath "$INSTDIR"
   File "ffmpeg.exe"
+  File "avcodec-*.dll"
+  File "avdevice-*.dll"
+  File "avfilter-*.dll"
+  File "avformat-*.dll"
+  File "avutil-*.dll"
+  File "swresample-*.dll"
+  File "swscale-*.dll"
   SetOverwrite try
   SetOutPath "$INSTDIR\Plugin\FFmpeg"
   File "version.txt"
@@ -113,6 +120,13 @@ Section Uninstall
   ${EndIf}
 
   Delete "$INSTDIR\ffmpeg.exe"
+  Delete "$INSTDIR\avcodec-*.dll"
+  Delete "$INSTDIR\avdevice-*.dll"
+  Delete "$INSTDIR\avfilter-*.dll"
+  Delete "$INSTDIR\avformat-*.dll"
+  Delete "$INSTDIR\avutil-*.dll"
+  Delete "$INSTDIR\swresample-*.dll"
+  Delete "$INSTDIR\swscale-*.dll"
   Delete "$INSTDIR\Plugin\FFmpeg\version.txt"
   Delete "$INSTDIR\ffmpeg_plugin_uninst.exe"
 
